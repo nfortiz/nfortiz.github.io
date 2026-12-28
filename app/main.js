@@ -1,31 +1,35 @@
-const menu = document.querySelector('.navbar');
-const menuItems = menu.querySelectorAll('.nav-item');
-const burgerButton = document.querySelector('#burger-menu');
+const menu = document.querySelector('#primary-navigation');
+const menuToggle = document.querySelector('#burger-menu');
+const menuLinks = menu.querySelectorAll('a');
 
-function hideShow(){
-    if (menu.classList.contains('is-active')) {
-        menu.classList.remove('is-active')  
-        burgerButton.style.backgroundImage = 'url(\'../img/icons/menu.svg\')';  
-    }else {
-        menu.classList.add('is-active')
-        burgerButton.style.backgroundImage = 'url(\'../img/icons/close.svg\')';
-    }      
+function setMenuOpen(isOpen) {
+    menu.classList.toggle('is-active', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
 }
 
-//
-const ipad = window.matchMedia('screen and (max-width: 767px)');
-ipad.addListener(validation);
+menuToggle.addEventListener('click', () => {
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+});
 
-function validation(event){
-    if(event.matches){
-        burgerButton.addEventListener('click', hideShow);
-        menuItems.forEach(item => item.addEventListener('click',hideShow));
-    }else {
-        burgerButton.removeEventListener('click', hideShow);
-        menuItems.forEach(item => item.removeEventListener('click',hideShow));
+menuLinks.forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
 
-    }     
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.classList.contains('is-active')) {
+        setMenuOpen(false);
+        menuToggle.focus();
+    }
+});
+
+const mobileMenuQuery = window.matchMedia('(max-width: 767px)');
+const closeMenuOnDesktop = event => {
+    if (!event.matches) {
+        setMenuOpen(false);
+    }
+};
+
+if (mobileMenuQuery.addEventListener) {
+    mobileMenuQuery.addEventListener('change', closeMenuOnDesktop);
+} else {
+    mobileMenuQuery.addListener(closeMenuOnDesktop);
 }
-
-//
-validation(ipad)

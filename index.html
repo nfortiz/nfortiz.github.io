@@ -30,12 +30,13 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="header">
-        <i class="icon-menu burger-button" id="burger-menu"></i>
-        <nav class="navbar">
+        <button class="burger-button" id="burger-menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"></button>
+        <nav class="navbar" id="primary-navigation" aria-label="Primary navigation">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Home</a>
+                    <a class="nav-link" href="#main-content">Home</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#skill" >Skills</a>
@@ -44,7 +45,7 @@
                     <a class="nav-link" href="#experience">Work Experience</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#acedemical">Education</a>
+                    <a class="nav-link" href="#education">Education</a>
                 </li>                    
                 <li class="nav-item">
                     <a class="nav-link" href="#projects">Projects</a>
@@ -52,36 +53,40 @@
             </ul>
         </nav>
     </header>
-    <!--Seccion principal-->
-    <section class="container-fluid hero">
+    <main id="main-content">
+    <section class="container-fluid hero" aria-labelledby="hero-title">
         <div class="container">      
             <div class="row">
                 <div class="col-12">
-                    <h1 class="hero-title">Nixon Fernando Ortiz Suarez</h1>
-                    <h3 class="hero-subtitle">Computer and Systems Engineer - Universidad de los Andes</h3>
+                    <h1 class="hero-title" id="hero-title">Nixon Fernando Ortiz Suarez</h1>
+                    <h3 class="hero-subtitle">Computer and Systems Engineer | Universidad de los Andes</h3>
                 </div>
             </div>
             <div class="row">
                 <div class="col-4">
                     <figure>
-                        <img src="./img/profile.jpeg" class="hero-image" alt="profile image">
+                        <img src="./img/profile.jpeg" class="hero-image" alt="Portrait of Nixon Fernando Ortiz Suarez">
                     </figure>
                 </div>
                 <div class="col-8">
                     <p class="lead">
-                        Hi, I am Computer and Systems Engineer. Experience as developer intern working in real projects with different web technologies in a company dedicated to software development and as teacher’s assistant in courses related to programming and analytical thinking. My main interests are Software Development and Data Science.</p>
+                        Hi, I am a Computer and Systems Engineer. I have experience as a developer intern, working on real projects with various web technologies at a software development company. I have also worked as a teaching assistant in courses related to programming and analytical thinking. My main interests are software development and data science.</p>
                     <div class="contact-social">
-                        <a href="https://www.linkedin.com/in/nfortiz10/" class="social-link linkedin" target="_blank" rel="noopener"></a>
-                        <a href="https://github.com/nfortiz" class="social-link github" target="_blank" rel="noopener"></a>
-                        <a href="https://twitter.com/nfortiz10" class="social-link twitter" target="_blank" rel="noopener"></a>
+                        <a href="https://www.linkedin.com/in/nfortiz10/" class="social-link" aria-label="LinkedIn profile (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+                            <span class="social-icon linkedin" aria-hidden="true"></span><span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/nfortiz" class="social-link" aria-label="GitHub profile (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+                            <span class="social-icon github" aria-hidden="true"></span><span>GitHub</span>
+                        </a>
+                        <a href="https://twitter.com/nfortiz10" class="social-link" aria-label="Twitter profile (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+                            <span class="social-icon twitter" aria-hidden="true"></span><span>Twitter</span>
+                        </a>
                     </div>
-                    <div class="location"><span class="location-icon"></span><p>Tamara, Colombia.</p></div>
+                    <div class="location"><span class="location-icon" aria-hidden="true"></span><p>Tamara, Colombia.</p></div>
                 </div>
             </div>
         </div>
     </section>
-    <!--Fin seccion principal-->
-    <!--Seccion habilidades-->
     <section class="container-fluid fondo-banner" id="skill">
         <div class="container">
             <h2>Skills</h2>
@@ -89,8 +94,8 @@
                 <div class="col-4">
                     <h3 class="skill-title">Languages</h3>
                     <ul class="skill-list languages">
-                        <li class="skill">English (B1 level)</li>
-                        <li class="skill">Spanish (Native Speaker)</li>
+                        <li class="skill">English (B1 proficiency)</li>
+                        <li class="skill">Spanish (Native)</li>
                     </ul>
                 </div>
                 <div class="col-8">
@@ -98,21 +103,18 @@
                     <ul class="skill-list programming-languages">
                         <li class="skill">HTML & CSS</li>
                         <li class="skill">JavaScript</li>
-                        <li class="skill">React JS</li>
-                        <li class="skill">Node JS</li>
-                        <li class="skill">Express</li>
-                        <li class="skill">Mongo DB</li>
-                        <li class="skill">Flutter</li>
-                        <li class="skill">Dart</li>
+                        <li class="skill">Kubernetes</li>
+                        <li class="skill">Go</li>
+                        <li class="skill">Azure Kubernetes Service</li>
+                        <li class="skill">System Design</li>
+                        <li class="skill">Copilot</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
-    <!--Fin Seccion habilidades-->
-    <!--Seccion experiencia-->
-    <div class="container" id="experience">
-        <h2>Work Experience</h2>
+    <section class="container content-section" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Work Experience</h2>
         <div class="row">
             <div class="experiences col-12">
                 <div class="experience">
@@ -138,8 +140,8 @@
                         <h5 class="experience-title">Software Developer Junior</h5>
                         <h6 class="experience-subtitle">Imagine Apps <span class="date"><span class="date-icon"></span>Sep 2020 to Mar 2021</span></h6>
                         <ul class="experience-description">                            
-                            <li>Create API Rest EndPoints in Node JS for social network application.</li>
-                            <li>Develop Social Network Application with Flutter.</li>
+                            <li>Created REST API endpoints in Node.js for a social networking application.</li>
+                            <li>Developed a social networking application with Flutter.</li>
                                                       
                         </ul>
                     </div>
@@ -152,10 +154,10 @@
                         <h5 class="experience-title">Endava Internship Program</h5>
                         <h6 class="experience-subtitle">Endava <span class="date"><span class="date-icon"></span>Jul 2019 to Jan 2020</span></h6>
                         <ul class="experience-description">                            
-                            <li>Acquired knowledge and improved skills on differents technologies like python, kotlin and javascript.</li>
-                            <li>Create new React JS components for an web application.</li>
-                            <li>Implement different test scenarios for React JS components with Jest.</li>
-                            <li>Developed and improved the authentication and authorization for users on a real project.</li>                            
+                            <li>Learned and improved my skills in technologies such as Python, Kotlin, and JavaScript.</li>
+                            <li>Created React components for a web application.</li>
+                            <li>Implemented test scenarios for React components with Jest.</li>
+                            <li>Improved authentication and authorization for users on a real-world project.</li>
                         </ul>
                     </div>
                     <figure class="experience-media">
@@ -164,11 +166,11 @@
                 </div>
                 <div class="experience">
                     <div class="experience-details">
-                        <h5 class="experience-title">Teacher Assistant in the class Object-Oriented Programming II</h5>
-                        <h6 class="experience-subtitle">Universidad de los Andes <span class="date">Jan 2017 to May 2017</span></h6></h6>
+                        <h5 class="experience-title">Teaching Assistant, Object-Oriented Programming II</h5>
+                        <h6 class="experience-subtitle">Universidad de los Andes <span class="date">Jan 2017 to May 2017</span></h6>
                         <ul class="experience-description">                            
-                            <li>Help students to understand new topics related to the class.</li>
-                            <li>Assess the practical exams and programming excercises of the students.</li>                       
+                            <li>Helped students understand new topics related to the course.</li>
+                            <li>Assessed practical exams and students' programming exercises.</li>
                         </ul>
                     </div>
                     <figure class="experience-media">
@@ -178,30 +180,29 @@
             </div>
         </div>
     </div>
-    <!--Fin seccion experiencia-->
-    <!--Seccion educacion-->
-    <div class="container" id="acedemical">
-        <h2>Academical Experience</h2>
+    </section>
+    <section class="container content-section" id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Academic Experience</h2>
         <div class="row">
             <div class="col-12">
-                <ul class="list-academical">
-                    <li class="academical-item">
-                        <div class="academical-line"><span></span></div> 
-                        <div class="academical-description">
+                <ul class="list-academic">
+                    <li class="academic-item">
+                        <div class="academic-line"><span></span></div>
+                        <div class="academic-description">
                             <h3>Universidad de los Andes</h3>
-                            <p><span class="text-muted">(2021 - 2022)</span> Master in Software Engineering</p>
+                            <p><span class="text-muted">(2021 - 2022)</span> Master's in Software Engineering</p>
                         </div>
                     </li>
-                    <li class="academical-item">
-                        <div class="academical-line"><span></span></div> 
-                        <div class="academical-description">
+                    <li class="academic-item">
+                        <div class="academic-line"><span></span></div>
+                        <div class="academic-description">
                             <h3>Universidad de los Andes</h3>
-                            <p><span class="text-muted">(2016 - 2020)</span> Computer and System Engineering</p>
+                            <p><span class="text-muted">(2016 - 2020)</span> Computer and Systems Engineering</p>
                         </div>
                     </li>
-                    <li class="academical-item">
-                        <div class="academical-line"><span></span></div> 
-                        <div class="academical-description">
+                    <li class="academic-item">
+                        <div class="academic-line"><span></span></div>
+                        <div class="academic-description">
                             <h3>Arturo Salazar Mejía School</h3>
                             <p><span class="text-muted">(2015)</span> High School Graduate</p>
                         </div>
@@ -210,18 +211,17 @@
             </div>
         </div>
     </div>
-    <!--Fin seccion educacion-->
-    <!--Seccion projects-->
-    <div class="container" id="projects">
-        <h2>Projects</h2>
+    </section>
+    <section class="container content-section" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
         <div class="row">
             <div class="col-6 project">
                 <figure class="project__img">
-                    <img src="./img/projects/petgram.PNG" alt="project image">
+                    <img src="./img/projects/petgram.PNG" alt="Petgram project screenshot">
                 </figure>
                 <div class="project__content">
                     <h3>Petgram</h3>
-                    <p>Petgram is an Instagram clone build with React, React Hooks, React Helmet, Apollo and Reach Router. You can add to favorites the pets that you love!.</p>
+                    <p>Petgram is an Instagram clone built with React, React Hooks, React Helmet, Apollo, and Reach Router. Save your favorite pets!</p>
                     <div class="project__links">
                         <a class="project__links--code" href="https://github.com/nfortiz/platzi-react-avanzado">Code</a>
                         <a class="project__links--demo" href="https://petgram.nfortiz.now.sh/">Demo</a>
@@ -231,11 +231,11 @@
             </div>
             <div class="col-6 project">
                 <figure class="project__img">
-                    <img src="./img/banner.jpg" alt="project image">
+                    <img src="./img/banner.jpg" alt="Node.js backend project banner">
                 </figure>
                 <div class="project__content">
-                    <h3>API with NodeJS</h3>
-                    <p>This is an example of clean architecture with Node JS. It includes tests, user input validation, authentication, eslint configuration and Node JS best practices. </p>
+                    <h3>Node.js API</h3>
+                    <p>This project demonstrates clean architecture with Node.js. It includes tests, input validation, authentication, ESLint configuration, and Node.js best practices.</p>
                     <div class="project__links">
                         <a class="project__links--code" href="https://github.com/nfortiz/nodejs-backend-boilerplate">Code</a>
                         <a class="project__links--demo" href="https://github.com/nfortiz/nodejs-backend-boilerplate">Demo</a>
@@ -245,24 +245,24 @@
             </div>
             <div class="col-6 project">
                 <div class="project__img">
-                    <img src="./img/projects/spacex.PNG" alt="project image">
+                    <img src="./img/projects/spacex.PNG" alt="SpaceX project screenshot">
                 </div>
                 <div class="project__content">
                     <h3>SpaceX</h3>
-                    <p>Space X aplication build with javascript, html and vanilla CSS. Using SpaceX API.The app is deployed with Travis CI</p>
+                    <p>A SpaceX application built with JavaScript, HTML, and CSS using the SpaceX API. It is deployed with Travis CI.</p>
                     <div class="project__links">
                         <a class="project__links--code" href="https://github.com/nfortiz/spa-js-spacex-api">Code</a>
-                        <a class="project__links--demo" href="http://nfortiz.me/spa-js-spacex-api/">Demo</a>
+                        <a class="project__links--demo" href="https://nfortiz.github.io/spa-js-spacex-api/">Demo</a>
                     </div>
                 </div>
             </div>
             <div class="col-6 project">
                 <div class="project__img">
-                    <img src="./img/projects/markdown.PNG" alt="project image">
+                    <img src="./img/projects/markdown.PNG" alt="Markdown Preview project screenshot">
                 </div>
                 <div class="project__content">
                     <h3>Markdown Preview</h3>
-                    <p>Markdown preview build with React and TypeScript and vanilla CSS.</p>
+                    <p>A Markdown preview built with React, TypeScript, and CSS.</p>
                     <div class="project__links">
                         <a class="project__links--code" href="https://github.com/nfortiz/markdown-preview">Code</a>
                         <a class="project__links--demo" href="https://markdown-review.stackblitz.io/">Demo</a>
@@ -271,13 +271,14 @@
             </div>
         </div>
     </div>
-    <!--Fin seccion projects-->
+    </section>
+    </main>
     <!--Seccion FOOTER-->
     <footer class="footer">
         <div class="container">
             <div class="row">
                 <div class="col-12">
-                    <p>Developed and designed with ❤ by Nixon Fernando Ortiz Suarez</p>
+                    <p>Designed and developed with love by Nixon Fernando Ortiz Suarez.</p>
                 </div>
             </div>
         </div>
