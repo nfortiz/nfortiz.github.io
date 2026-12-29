@@ -42,3 +42,18 @@ if (mobileMenuQuery.addEventListener) {
 } else {
     mobileMenuQuery.addListener(closeMenuOnDesktop);
 }
+
+document.querySelectorAll('[data-duration]').forEach(element => {
+    const [start, end] = element.dataset.duration.split('/');
+    const [startYear, startMonth] = start.split('-').map(Number);
+    const now = new Date();
+    const [endYear, endMonth] = end ? end.split('-').map(Number) : [now.getFullYear(), now.getMonth() + 1];
+    const totalMonths = (endYear - startYear) * 12 + endMonth - startMonth + 1;
+    const years = Math.floor(totalMonths / 12);
+    const months = totalMonths % 12;
+
+    element.textContent = [
+        years && `${years} ${years === 1 ? 'yr' : 'yrs'}`,
+        months && `${months} ${months === 1 ? 'mo' : 'mos'}`
+    ].filter(Boolean).join(' ');
+});

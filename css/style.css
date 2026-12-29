@@ -234,14 +234,14 @@ h1 span, .portrait svg { color: var(--accent); }
 }
 
 /* Work timeline */
-.timeline li {
+.timeline > li {
     position: relative;
     padding: 0 0 2.75rem 2.2rem;
 }
 
-.timeline li:last-child { padding-bottom: 0; }
+.timeline > li:last-child { padding-bottom: 0; }
 
-.timeline li:not(:last-child)::before {
+.timeline > li:not(:last-child)::before {
     content: "";
     position: absolute;
     top: .85rem;
@@ -250,7 +250,7 @@ h1 span, .portrait svg { color: var(--accent); }
     border-left: 2px solid var(--line);
 }
 
-.timeline li::after {
+.timeline > li::after {
     content: "";
     position: absolute;
     top: .42rem;
@@ -262,11 +262,46 @@ h1 span, .portrait svg { color: var(--accent); }
     border-radius: 50%;
 }
 
-.timeline li:first-child::after {
+.timeline > li:first-child::after {
     background: var(--accent);
     border-color: var(--accent);
     box-shadow: 0 0 0 5px #def3ec;
 }
+
+/* Several roles at the same company, newest first */
+.roles { margin-top: 1rem; }
+
+.roles li {
+    position: relative;
+    padding: 0 0 1.5rem 1.5rem;
+}
+
+.roles li:last-child { padding-bottom: 0; }
+
+.roles li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: .8rem;
+    left: 4px;
+    height: 100%;
+    border-left: 2px solid var(--line);
+}
+
+.roles li::after {
+    content: "";
+    position: absolute;
+    top: .5rem;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border: 2px solid #86a9a1;
+    border-radius: 50%;
+}
+
+.roles li:first-child::after { background: var(--accent); border-color: var(--accent); }
+.roles h4 { margin: 0; color: var(--ink); font-size: 1.05rem; font-weight: 600; }
+.roles p:not(.date) { margin-top: .5rem; }
 
 .job { justify-content: space-between; gap: 1rem; }
 .date { font-size: .925rem; font-variant-numeric: tabular-nums; flex-shrink: 0; }
@@ -402,7 +437,7 @@ footer a { color: var(--accent); flex-shrink: 0; }
     .job, footer .container { flex-direction: column; align-items: start; gap: .4rem; }
     .job-details, .project-grid, .skill-group, .education-list li { grid-template-columns: 1fr; }
     .job-details, .project-grid { gap: 1.5rem; }
-    .timeline li { padding-left: 1.75rem; }
+    .timeline > li { padding-left: 1.75rem; }
     .education-list .date { grid-area: auto; }
     .skill-group h3 { padding-top: 0; }
 }
