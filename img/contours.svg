@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-360 -290 720 580" fill="none">
+  <defs>
+    <path id="contour" d="M-322 24C-346-48-267-68-242-120S-226-198-147-207C-65-217-40-277 31-250S86-185 168-183S300-138 280-62C258 21 349 31 318 106S218 122 170 176S113 251 39 224C-37 197-63 289-154 245S-178 157-241 120S-303 85-322 24Z" vector-effect="non-scaling-stroke"/>
+    <g id="lines">
+      <use href="#contour"/>
+      <use href="#contour" transform="rotate(2) scale(.966)"/>
+      <use href="#contour" transform="rotate(4) scale(.932)"/>
+      <use href="#contour" transform="rotate(6) scale(.898)"/>
+    </g>
+    <path id="cross" d="M-6 0H6M0-6V6"/>
+  </defs>
+  <g stroke="#459e87" stroke-width=".9">
+    <use href="#lines" opacity=".2"/>
+    <use href="#lines" transform="rotate(8) scale(.864)" opacity=".29"/>
+    <use href="#lines" transform="rotate(16) scale(.745)" opacity=".38"/>
+    <use href="#lines" transform="rotate(24) scale(.643)" opacity=".46"/>
+  </g>
+  <g stroke="#18806d" stroke-width="1.6">
+    <use href="#cross" x="-236" y="-153"/>
+    <use href="#cross" x="223" y="157"/>
+    <use href="#cross" x="284" y="-78"/>
+  </g>
+  <g fill="#11816b">
+    <circle cx="-260" cy="66" r="5"/>
+    <circle cx="168" cy="-183" r="5"/>
+  </g>
+</svg>

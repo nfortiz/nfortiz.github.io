@@ -14,6 +14,15 @@ menuToggle.addEventListener('click', () => {
 
 menuLinks.forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
 
+function closeMenuOutside(event) {
+    if (menu.classList.contains('is-active') && !menu.contains(event.target) && !menuToggle.contains(event.target)) {
+        setMenuOpen(false);
+    }
+}
+
+document.addEventListener('click', closeMenuOutside);
+document.addEventListener('focusin', closeMenuOutside);
+
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu.classList.contains('is-active')) {
         setMenuOpen(false);
